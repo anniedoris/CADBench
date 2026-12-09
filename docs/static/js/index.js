@@ -127,7 +127,8 @@ const leaderboardSeriesSpecs = {
             { key: 'cadfit', label: 'CADFit', color: '#08306b' },
             { key: 'cadrecode', label: 'CAD-Recode', color: '#9e8cc5' },
             { key: 'cadevolve', label: 'CADEvolve', color: '#74c6c6' },
-            { key: 'cadrille_pc', label: 'Cadrille', color: '#6baed6' }
+            { key: 'cadrille_pc', label: 'Cadrille', color: '#6baed6' },
+            { key: 'godela', label: 'Godela', color: '#c43c77', date: 'Nov 2, 2026' }
         ]
     },
     image: {
@@ -238,7 +239,7 @@ const leaderboardMetrics = {
 const leaderboardSummaryTextCache = new Map();
 let leaderboardSnapshotPromise = null;
 let liveBenchComplexitiesPromise = null;
-const leaderboardAssetVersion = '20260601p';
+const leaderboardAssetVersion = '20261207a';
 const benchSlideData = {};
 
 function escapeHtml(value) {
@@ -571,7 +572,6 @@ function renderLeaderboardTable(tableWrapper, sortMetricKey, entriesOverride) {
     if (!tableWrapper) return;
 
     const metricKeys = ['iou', 'siou', 'cd', 'vsr', 'token_count', 'op_count'];
-    const date = 'May 11, 2026';
 
     const rows = [];
     Object.entries(leaderboardSeriesSpecs).forEach(([seriesKey, seriesSpec]) => {
@@ -585,7 +585,7 @@ function renderLeaderboardTable(tableWrapper, sortMetricKey, entriesOverride) {
                 const entry = entries && entries.find((e) => e.name === model.label);
                 values[metricKey] = (entry && Number.isFinite(entry.value)) ? entry.value : null;
             });
-            rows.push({ name: model.label, color: model.color, series: seriesKey, values });
+            rows.push({ name: model.label, color: model.color, date: model.date || 'May 11, 2026', series: seriesKey, values });
         });
     });
 
@@ -632,7 +632,7 @@ function renderLeaderboardTable(tableWrapper, sortMetricKey, entriesOverride) {
         const cells = [
             `<td class="leaderboard-table-rank">${i + 1}</td>`,
             `<td class="leaderboard-table-model">${swatch}${escapeHtml(row.name)}</td>`,
-            `<td class="leaderboard-table-date">${date}</td>`,
+            `<td class="leaderboard-table-date">${escapeHtml(row.date)}</td>`,
             `<td class="${ac('iou')}">${formatCell('iou', row.values.iou)}</td>`,
             `<td class="${ac('siou')}">${formatCell('siou', row.values.siou)}</td>`,
             `<td class="${ac('cd')}">${formatCell('cd', row.values.cd)}</td>`,
