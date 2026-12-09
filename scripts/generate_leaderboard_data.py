@@ -70,6 +70,7 @@ MESH_MODELS = [
     ModelSpec("cadrecode", "CAD-Recode", "#9e8cc5"),
     ModelSpec("cadevolve", "CADEvolve", "#74c6c6"),
     ModelSpec("cadrille_pc", "Cadrille", "#6baed6"),
+    ModelSpec("godela", "Godela", "#c43c77"),
 ]
 
 IMAGE_MODELS = [
