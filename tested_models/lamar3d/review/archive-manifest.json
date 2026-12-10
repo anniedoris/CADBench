@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "entry": "Lamar3D",
+  "track": "CAD-Mechanical / Clean Mesh",
+  "dataset_revision": "7cf5b3ec195228e4342cfa534d25662d36e96cbc",
+  "rows": 3000,
+  "replay_programs": 2997,
+  "empty_rows": 3,
+  "archive_parts": [
+    {
+      "filename": "benchM-part-01.jsonl.gz",
+      "bytes": 540559620,
+      "sha256": "4dbc026390c19ea64a0296645a0689fc264226dc6f8ad9edd76f8eae25797337",
+      "uncompressed_bytes": 707651069,
+      "uncompressed_sha256": "319e91755e85667898f1a29304d67ba09b0f45b8fccb502bd767a7171b6666bf",
+      "rows": 1257
+    },
+    {
+      "filename": "benchM-part-02.jsonl.gz",
+      "bytes": 532167629,
+      "sha256": "d5deb582ff97528468742bcee0a400f52a94cba03a31411c1c096a8a280027be",
+      "uncompressed_bytes": 696451122,
+      "uncompressed_sha256": "40ed4ef002679d93dd4ddbc07a8be3242fcba970e1fd46921c90fc027c6b5b57",
+      "rows": 355
+    },
+    {
+      "filename": "benchM-part-03.jsonl.gz",
+      "bytes": 540142879,
+      "sha256": "495ed3b7a813168a0aaad039f98162f57795fecfbbeee917ffda531243b52bd4",
+      "uncompressed_bytes": 707040175,
+      "uncompressed_sha256": "503d151600343bfd77441691be2b503a0dcf795b33045b4b8ce6662b78d0e690",
+      "rows": 599
+    },
+    {
+      "filename": "benchM-part-04.jsonl.gz",
+      "bytes": 384872757,
+      "sha256": "34b298753399b84212eb4875642372caafbfc66b95c3f1cbe1a25eb00b0f90ea",
+      "uncompressed_bytes": 504573961,
+      "uncompressed_sha256": "a0a9215c0808c19db278c1d82a11ae358547588c182c1fe8e3aefad8059a5091",
+      "rows": 789
+    }
+  ],
+  "uncompressed_filename": "benchM.jsonl",
+  "uncompressed_sha256": "73cb4baae38d686a91795e29ae9ed24cbbd54a2f77c50a0931e7af7f9f6492a6"
+}

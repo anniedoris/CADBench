@@ -25,4 +25,6 @@ The exact `benchM.jsonl` is 2.44 GiB. The [submission archive](https://github.co
 python scripts/run_eval_pipeline.py --model_dir tested_models/lamar3d --variable-name result --num-workers 20
 ```
 
+The [archive manifest](review/archive-manifest.json) lists the checksum and case count of each part. The [three sample records](review/benchM-examples.jsonl.sample) are unchanged rows from the scored program set. Their file extension keeps this review subset outside the full evaluator scan.
+
 The three preflight artifacts already in this branch describe an earlier STEP-path reader experiment. This entry's scores and frozen programs use the self-contained reader described above.
