@@ -1,23 +1,28 @@
 # Lamar3D | CAD-Mechanical, Clean Mesh
 
-Lamar3D is a mesh-to-CAD system. For this application, it reconstructs CAD geometry from the official CADBench STL inputs and exports native STEP. We are applying for the CAD-Mechanical (`benchM`) Clean Mesh leaderboard. The frozen run covers the full 3,000-case Mechanical split.
+Lamar3D is a proprietary mesh-to-CAD system. This submission covers the full CAD-Mechanical Clean Mesh split (`benchM`, 3,000 official STL inputs) in one run (`r1`). We request review for the existing Mechanical leaderboard.
 
-## Proposed replay format
+Lamar3D reconstructs native B-reps from the input meshes. Each of the 2,997 available outputs is packaged as a self-contained CadQuery Python program. Running it reads the embedded binary B-rep into `result`. The program needs no Lamar3D code, external STEP files, network access, or reference geometry. Three blank records preserve the IDs of generation failures. The reader's program length and operation count describe packaging, so we ask that the leaderboard leave those two columns unscored for this entry.
 
-Lamar3D's output is STEP geometry. The replay script prepares CADBench's `file_id` / `generated` JSONL records, using CadQuery's `importStep` to load each frozen prediction into the variable `result`. The reader executes no reconstruction. Program tokens and operation counts from this adapter describe the loader, so we request guidance on how to report those columns.
+## Results
 
-We propose a three-case format check with compact, medium-complexity, and dense predictions. The manifest records the SHA-256 of each official input STL and its frozen predicted STEP, along with the STEP byte count. The dense case is included to test the import and meshing time budget. No prediction files or leaderboard scores are included in this draft.
+| CADBench metric | Submitter replay |
+| --- | ---: |
+| Adjusted median Aligned IoU | 0.994790 |
+| Adjusted median Aligned Surface IoU | 0.915650 |
+| Successful-only median Aligned Chamfer Distance | 0.022591 |
+| Valid Shape Rate | 99.70% (2,991 / 3,000) |
 
-## Replaying the three samples
+See the [machine-readable scores](mesh/r1/benchM_results/benchM_metrics.json) and [3,000 per-case records](mesh/r1/benchM_results/benchM_per_case.csv). Three generation failures and six evaluation timeouts remain in the IoU, Surface IoU, and VSR denominators. Independently, 2,985 outputs were valid single closed solids. These are submitter-run results pending CADBench review.
 
-1. Obtain the frozen predicted STEP files through a transfer method agreed with the maintainers. Save each as `<file_id>.step` in the same directory. The three filenames and hashes are in [review_manifest.json](review_manifest.json).
-2. From the root of CADBench, run the command below. It verifies the files and writes the three replay records to `mesh/r1/benchM.jsonl` under a fresh output directory.
-3. With the corresponding official CADBench references and evaluator environment, review those records using the CADBench evaluator and `--variable-name result`. Treat this as a three-case format check. Use all 3,000 cases, including failed outputs per the official rules, for a leaderboard score.
+## Reproducing the result
+
+The frozen input revision is `DeCoDELab/CADBench@7cf5b3ec195228e4342cfa534d25662d36e96cbc`. We used CADBench's execution and metric functions at `99e41a2eeb351f04611e83980f9f23cb0ca216c7`, with CadQuery 2.8.0 / OCP 7.9.3.1, seed 10, and a 30-second window starting before reference STL loading. The per-case evaluation harness is the submitter's. Maintainers can replay the same frozen predictions with the repository pipeline.
+
+The exact `benchM.jsonl` is 2.44 GiB. The [submission archive](https://github.com/xfliuxiang/CADBench/releases/tag/lamar3d-cadbench-mechanical-20261210) will supply its gzip parts and their checksums. Decompress the parts in ascending filename order into `tested_models/lamar3d/mesh/r1/benchM.jsonl`. The uncompressed file SHA-256 is `73cb4baae38d686a91795e29ae9ed24cbbd54a2f77c50a0931e7af7f9f6492a6`.
 
 ```sh
-python tested_models/lamar3d/prepare_review.py \
-  --step-dir /path/to/frozen-predictions \
-  --output-dir /path/to/new-review-directory
+python scripts/run_eval_pipeline.py --model_dir tested_models/lamar3d --variable-name result --num-workers 20
 ```
 
-This draft requests confirmation of whether CADBench can review three frozen predictions with the proposed STEP reader, and whether a complete Mechanical-only Clean Mesh entry can appear in the existing ranking. Please also confirm the evaluation time limit and whether official review requires a full rerun. See [issue #3](https://github.com/anniedoris/CADBench/issues/3).
+The three preflight artifacts already in this branch describe an earlier STEP-path reader experiment. This entry's scores and frozen programs use the self-contained reader described above.
