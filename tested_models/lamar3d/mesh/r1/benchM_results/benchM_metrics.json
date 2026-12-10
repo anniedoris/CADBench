@@ -1,0 +1,53 @@
+{
+  "status": "SUBMITTER_REPLAY_PENDING_CADBENCH_REVIEW",
+  "population": 3000,
+  "scope": "CAD-Mechanical / Clean Mesh",
+  "dataset_revision": "7cf5b3ec195228e4342cfa534d25662d36e96cbc",
+  "evaluator_revision": "99e41a2eeb351f04611e83980f9f23cb0ca216c7",
+  "Adjusted Median": {
+    "Aligned IoU": 0.9953971423670499,
+    "Aligned Surface IoU": 0.915775,
+    "Naive IoU": 0.9956486843756998,
+    "Naive Surface IoU": 0.916075
+  },
+  "Median": {
+    "Aligned IoU": 0.9954276311262256,
+    "Aligned Surface IoU": 0.916725,
+    "Aligned Chamfer Distance": 0.02256957979958003,
+    "Naive IoU": 0.9956873743921497,
+    "Naive Surface IoU": 0.9167749999999999,
+    "Naive Chamfer Distance": 0.022508964082608798
+  },
+  "VSR": 99.66666666666667,
+  "generation_status_counts": {
+    "OUTPUT_WRITTEN": 2997,
+    "GENERATION_FAILED": 3
+  },
+  "program_status_counts": {
+    "PACKED": 2997,
+    "GENERATION_FAILED": 3
+  },
+  "score_status_counts": {
+    "SCORED": 2990,
+    "SCORING_TIMEOUT": 7,
+    "GENERATION_FAILED": 3
+  },
+  "native_valid_single_closed_solids": 2989,
+  "rank": null,
+  "program_representation": "CadQuery Python returning a shape from an embedded frozen binary B-rep",
+  "token_and_operation_counts": null,
+  "replay": {
+    "seed": 10,
+    "seconds_per_case": 30,
+    "starts_before_loading_reference_stl": true
+  },
+  "results_sha256": "a9c51650349702ddfa29d426e7439e8a1c6a4e5e0cecd2ac52dfc931beaf4473",
+  "program_set_sha256": "305cc68c9464f07cbd0eaeb07c1a1afa2ff2a2742807647c7426e1ef4134618b",
+  "generation_freeze_sha256": "96017a801aba94b26dc7743a4ee658fc006d5c612ad89321ed29ae1d6945d3cc",
+  "a100_source_results_sha256": "4117e4d7d6358d628864ca5f7a9c276dd88cafa9dacf7b05f1164f82f0ef733e",
+  "paired_replay": {
+    "previous_program_set_sha256": "73cb4baae38d686a91795e29ae9ed24cbbd54a2f77c50a0931e7af7f9f6492a6",
+    "updated_native_outputs": 251,
+    "identical_predictions_and_scores": 2749
+  }
+}
