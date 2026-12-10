@@ -19,9 +19,14 @@ See the [machine-readable scores](mesh/r1/benchM_results/benchM_metrics.json) an
 
 The frozen input revision is `DeCoDELab/CADBench@7cf5b3ec195228e4342cfa534d25662d36e96cbc`. We used CADBench's execution and metric functions at `99e41a2eeb351f04611e83980f9f23cb0ca216c7`, with CadQuery 2.8.0 / OCP 7.9.3.1, seed 10, and a 30-second window starting before reference STL loading. The per-case evaluation harness is the submitter's. Maintainers can replay the same frozen predictions with the repository pipeline.
 
-The exact `benchM.jsonl` is 2.44 GiB. The [submission archive](https://github.com/xfliuxiang/CADBench/releases/tag/lamar3d-cadbench-mechanical-20261210) will supply its gzip parts and their checksums. Decompress the parts in ascending filename order into `tested_models/lamar3d/mesh/r1/benchM.jsonl`. The uncompressed file SHA-256 is `73cb4baae38d686a91795e29ae9ed24cbbd54a2f77c50a0931e7af7f9f6492a6`.
+The exact `benchM.jsonl` is 2.44 GiB. The [submission archive](https://github.com/xfliuxiang/CADBench/releases/tag/lamar3d-cadbench-mechanical-20261210) contains its four gzip parts with their checksums. Download the four gzip parts and run the commands below from the repository root. The glob is ordered by the zero-padded part number. The uncompressed file SHA-256 is `73cb4baae38d686a91795e29ae9ed24cbbd54a2f77c50a0931e7af7f9f6492a6`.
 
 ```sh
+assets=$(mktemp -d)
+gh release download lamar3d-cadbench-mechanical-20261210 \
+  --repo xfliuxiang/CADBench --pattern 'benchM-part-*.jsonl.gz' --dir "$assets"
+gzip -dc "$assets"/benchM-part-*.jsonl.gz > tested_models/lamar3d/mesh/r1/benchM.jsonl
+shasum -a 256 tested_models/lamar3d/mesh/r1/benchM.jsonl
 python scripts/run_eval_pipeline.py --model_dir tested_models/lamar3d --variable-name result --num-workers 20
 ```
 
