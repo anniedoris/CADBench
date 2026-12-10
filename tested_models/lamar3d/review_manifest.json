@@ -1,0 +1,28 @@
+{
+  "split": "benchM",
+  "input": "clean_mesh",
+  "dataset_revision": "7cf5b3ec195228e4342cfa534d25662d36e96cbc",
+  "samples": [
+    {
+      "file_id": "00000007",
+      "kind": "compact",
+      "source_sha256": "ec5b9e1bbec1625fc0760ff1830b388b5c33f230253776dd538b5fd3dbcdd4ba",
+      "step_sha256": "e75bcd9f62c0bda48d158674f8b740bcb8432f112b6a2ee96f8944bd88f11059",
+      "step_bytes": 21488
+    },
+    {
+      "file_id": "00027642",
+      "kind": "dense",
+      "source_sha256": "5da777f6b698497652a33373b02149a204e13d71f98a69f8f7b63c51dd6706c7",
+      "step_sha256": "7cc07919d413d05aa3cb680c5338286b4fb20a0666a991ede3ba7b7d9bc2e3eb",
+      "step_bytes": 609127647
+    },
+    {
+      "file_id": "00056856",
+      "kind": "representative",
+      "source_sha256": "ec78ba2b90aba0f1225e8560c178692840528aa36063c05f95f77b508b9215d2",
+      "step_sha256": "1b359ae5f2359409ba4ab8855d356585eb91f7cc0e5e21a4bdae830c490b0791",
+      "step_bytes": 95397
+    }
+  ]
+}
